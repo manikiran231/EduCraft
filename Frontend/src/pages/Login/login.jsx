@@ -3,6 +3,7 @@ import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEye, FaEyeSlash } from 'react-icons/fa'; // ✅ React Icons
+import { setSession } from '../../utils/authStorage';
 import './login.css';
 
 const Login = () => { 
@@ -18,11 +19,7 @@ const Login = () => {
     try {
       const res = await axios.post('https://educraft-backend-ax1v.onrender.com/api/auth/login', formData);
       toast.success(res.data.message || "Login successful");
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
-      if (rememberMe) {
-        localStorage.setItem("rememberMe", "true");
-      }
+      setSession(res.data.token, res.data.user, rememberMe);
       window.location.href = "/";
     } catch (err) {
       toast.error(err.response?.data?.message || "Login Failed, Please try again.");
@@ -75,9 +72,20 @@ const Login = () => {
             </span>
           </div>
 
-          <div className="extra-options" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', margin: '10px' }}>
-            Forgot Password..? 
-            <a href="/forgot-password" className="forgot-password-link" style={{ marginLeft: "10px", color: "#1e90ff" }}>Click Here</a>
+          <div className="extra-options" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '10px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'normal', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                style={{ width: 'auto' }}
+              />
+              Remember Me
+            </label>
+            <span>
+              Forgot Password..?{' '}
+              <a href="/forgot-password" className="forgot-password-link" style={{ marginLeft: "10px", color: "#1e90ff" }}>Click Here</a>
+            </span>
           </div>
 
           <button type="submit">Login</button>

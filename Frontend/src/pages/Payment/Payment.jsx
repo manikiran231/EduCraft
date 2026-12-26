@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { getToken } from '../../utils/authStorage';
 import './Payment.css';
 
 const Payment = () => {
@@ -87,8 +88,7 @@ const handleSubmit = async (e) => {
 
   setTimeout(async () => {
     try {
-      // Get auth token from localStorage (adjust if you store it elsewhere)
-      const token = localStorage.getItem('token');
+      const token = getToken();
       if (!token) throw new Error('User not authenticated');
 
       const response = await fetch(`https://educraft-backend-ax1v.onrender.com/api/auth/enroll/${id}`, {

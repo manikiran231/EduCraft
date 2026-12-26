@@ -4,6 +4,7 @@ import SimpleVideoPlayer from '../../components/SimpleVideoPlayer/SimpleVideoPla
 import CourseLoader from './CourseLoader';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { getToken } from '../../utils/authStorage';
 import './Course.css';
 
 const isYouTubeUrl = (url) =>
@@ -57,7 +58,7 @@ const Course = () => {
 
   useEffect(() => {
     const checkEnrollment = async () => {
-      const token = localStorage.getItem('token');
+      const token = getToken();
       if (!token) return;
 
       try {
@@ -92,7 +93,7 @@ const Course = () => {
   }, [id]);
 
   const handleEnroll = () => {
-    const token = localStorage.getItem('token');
+    const token = getToken();
     if (!token) {
       toast.error('Please log in to enroll.');
       return;
@@ -109,7 +110,7 @@ const Course = () => {
       return;
     }
 
-    const token = localStorage.getItem('token');
+    const token = getToken();
     if (!token) {
       toast.error('Please log in to leave a review.');
       return;

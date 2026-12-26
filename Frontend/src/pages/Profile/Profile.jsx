@@ -15,6 +15,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
+import { getToken } from "../../utils/authStorage";
 import "./Profile.css";
 
 const API_BASE_URL = "https://educraft-backend-ax1v.onrender.com/api/auth";
@@ -34,7 +35,7 @@ const Profile = () => {
 
   useEffect(() => {
     const fetchProfile = async () => {
-      const token = localStorage.getItem("token");
+      const token = getToken();
 
       if (!token) {
         setError("No token found. Please login again.");

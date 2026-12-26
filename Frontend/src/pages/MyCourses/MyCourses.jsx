@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import CourseCard from './CourseCard/CourseCard';
 import LoadingCard from './LoadingCard/LoadingCard';
+import { getToken } from '../../utils/authStorage';
 import './MyCourses.css'; // Reuse styling
 
 const MyCourses = () => {
@@ -14,7 +15,7 @@ const MyCourses = () => {
   useEffect(() => {
     const fetchEnrolledCourses = async () => {
       try {
-        const token = localStorage.getItem('token');
+        const token = getToken();
         if (!token) {
           setError('User not logged in');
           setLoading(false);

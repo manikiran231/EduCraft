@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/Logo.png";
 import profileIcon from "../../assets/profile.png";
+import { getUser, clearSession } from "../../utils/authStorage";
 import "./Navbar.css";
 
 function Navbar() {
@@ -11,10 +12,7 @@ function Navbar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
+    setUser(getUser());
   }, []);
 
   const toggleDropdown = () => setDropdownVisible(!dropdownVisible);
@@ -23,11 +21,10 @@ function Navbar() {
   const closeNavbar = () => setNavbarVisible(false);
 
   const handleLogout = () => {
-  localStorage.removeItem("token"); // ✅ match the login key
-  localStorage.removeItem("user");
-  setUser(null);
-  navigate("/login");
-};
+    clearSession();
+    setUser(null);
+    navigate("/login");
+  };
 
 
   return (
