@@ -80,7 +80,7 @@ function ResetPassword() {
             toast.success(res.data.message || "Password reset successful!");
             setTimeout(() => navigate("/login"), 2000);
         } catch (err) {
-            toast.error(err.response?.data?.error || "Error resetting password");
+            toast.error(err.response?.data?.message || "Error resetting password");
         }
     };
 

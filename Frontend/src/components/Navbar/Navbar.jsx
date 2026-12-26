@@ -20,6 +20,7 @@ function Navbar() {
   const toggleDropdown = () => setDropdownVisible(!dropdownVisible);
   const closeDropdown = () => setDropdownVisible(false);
   const toggleNavbar = () => setNavbarVisible(!navbarVisible);
+  const closeNavbar = () => setNavbarVisible(false);
 
   const handleLogout = () => {
   localStorage.removeItem("token"); // ✅ match the login key
@@ -43,10 +44,10 @@ function Navbar() {
         <li className="logo" id="logo">
           <img src={logo} width="60px" height="35px" alt="Logo" />
         </li>
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/courses">Courses</Link></li>
-        <li><Link to="/about">About</Link></li>
-        <li><Link to="/contact">Contact</Link></li>
+        <li><Link to="/" onClick={closeNavbar}>Home</Link></li>
+        <li><Link to="/courses" onClick={closeNavbar}>Courses</Link></li>
+        <li><Link to="/about" onClick={closeNavbar}>About</Link></li>
+        <li><Link to="/contact" onClick={closeNavbar}>Contact</Link></li>
       </ul>
 
       {/* Right side: login or profile */}

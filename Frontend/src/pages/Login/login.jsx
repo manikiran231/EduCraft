@@ -17,7 +17,7 @@ const Login = () => {
     e.preventDefault();
     try {
       const res = await axios.post('https://educraft-backend-ax1v.onrender.com/api/auth/login', formData);
-      toast.success(res.data.msg);
+      toast.success(res.data.message || "Login successful");
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
       if (rememberMe) {
@@ -25,7 +25,7 @@ const Login = () => {
       }
       window.location.href = "/";
     } catch (err) {
-      toast.error(err.response?.data?.msg || "Login Failed, Please try again.");
+      toast.error(err.response?.data?.message || "Login Failed, Please try again.");
     }
   };
 

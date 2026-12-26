@@ -26,7 +26,7 @@ function Forgot() {
     } catch (err) {
       console.error('Forgot password error:', err);
       setMessage('');
-      setError(err.response?.data?.error || 'Please Check your email or try again later.');
+      setError(err.response?.data?.message || 'Please Check your email or try again later.');
       toast.error("Invalid email, please try again.");
     } finally {
       setLoading(false);
