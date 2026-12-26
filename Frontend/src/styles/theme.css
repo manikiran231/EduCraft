@@ -1,0 +1,52 @@
+/* Shared design tokens used across the app's per-page stylesheets. */
+:root {
+  /* Brand colors */
+  --color-primary: #4A90E2;
+  --color-primary-dark: #3a76c4;
+  --color-primary-light: #eaf1fc;
+  --color-accent: #1b9bbb;
+  --color-cta: #FFC94A;
+  --color-cta-dark: #f0b400;
+
+  /* Feedback colors */
+  --color-success: #22a35b;
+  --color-success-bg: #e9f8ef;
+  --color-danger: #d64545;
+  --color-danger-bg: #fdecec;
+  --color-warning: #f6c500;
+  --color-warning-bg: #fff8e1;
+
+  /* Neutrals */
+  --color-text: #2b2d33;
+  --color-text-muted: #666c76;
+  --color-border: #dfe3e8;
+  --color-surface: #ffffff;
+  --color-bg: #f5f7fa;
+  --color-footer-bg: #2C5F9E;
+
+  /* Layout */
+  --navbar-height: 70px;
+  --container-max: 1200px;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(20, 30, 50, 0.07);
+  --shadow-md: 0 8px 20px rgba(20, 30, 50, 0.10);
+  --shadow-lg: 0 16px 36px rgba(20, 30, 50, 0.14);
+
+  /* Typography */
+  --font-sans: 'Segoe UI', Roboto, Arial, sans-serif;
+}

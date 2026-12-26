@@ -7,7 +7,7 @@
 
 /* Hero Section */
 .hero {
-    background-color: #4A90E2;
+    background-color: var(--color-primary);
     color: white;
     text-align: center;
     padding: 80px 20px;
@@ -24,8 +24,8 @@
 }
 
 .cta-button {
-    background-color: #FFD700;
-    color: #4A90E2;
+    background-color: var(--color-cta);
+    color: var(--color-primary);
     padding: 12px 24px;
     font-size: 18px;
     border: none;
@@ -35,7 +35,7 @@
 }
 
 .cta-button:hover {
-    background-color: #f6c500;
+    background-color: var(--color-cta-dark);
 }
 
 /* Services Section */
@@ -79,7 +79,7 @@
 
 .service-card h3 {
     font-size: 22px;
-    color: #1b9bbb;
+    color: var(--color-accent);
     margin-bottom: 10px;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .course-details h1 {
-    color: #4A90E2;
+    color: var(--color-primary);
     font-size: x-large;
 }
 
@@ -151,7 +151,7 @@
     display: inline-block;
     margin-right: 1rem;
     font-size: 0.9rem;
-    color: #1b9bbb;
+    color: var(--color-accent);
 }
 
 .course-price-box {
@@ -166,7 +166,7 @@
 .price {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #4A90E2;
+    color: var(--color-primary);
 }
 
 .old-price {
@@ -188,18 +188,20 @@
 }
 
 .enroll-btn {
-    background-color: #74faff;
-    color: #000000;
+    background-color: var(--color-cta);
+    color: var(--color-primary-dark);
     border: none;
     padding: 0.7rem 2rem;
     margin-top: 1rem;
     font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s ease;
 }
 
 .enroll-btn:hover {
-    background-color: #f6c500;
+    background-color: var(--color-cta-dark);
 }
 
 .guarantee,
@@ -234,7 +236,7 @@
 }
 
 .review-section h2 {
-    color: #4A90E2;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     font-size: larger;
 }
@@ -257,7 +259,7 @@
 .review-section button {
     width: fit-content;
     padding: 0.6rem 1.5rem;
-    background-color: #4A90E2;
+    background-color: var(--color-primary);
     color: white;
     border: none;
     border-radius: 4px;

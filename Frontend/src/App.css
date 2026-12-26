@@ -1,5 +1,4 @@
 /* Reset default margins and paddings */
-@import "tailwindcss";
 * {
   margin: 0;
   padding: 0;

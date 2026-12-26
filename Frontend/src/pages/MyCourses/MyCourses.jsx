@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import CourseCard from './CourseCard/CourseCard';
 import LoadingCard from './LoadingCard/LoadingCard';
+import StatusMessage from '../../components/StatusMessage/StatusMessage';
 import { getToken } from '../../utils/authStorage';
 import './MyCourses.css'; // Reuse styling
 
@@ -8,6 +9,7 @@ const MyCourses = () => {
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [needsLogin, setNeedsLogin] = useState(false);
 
   const coursesPerPage = 9;
   const [currentPage, setCurrentPage] = useState(1);
@@ -17,7 +19,7 @@ const MyCourses = () => {
       try {
         const token = getToken();
         if (!token) {
-          setError('User not logged in');
+          setNeedsLogin(true);
           setLoading(false);
           return;
         }
@@ -69,8 +71,39 @@ const MyCourses = () => {
     );
   }
 
-  if (error) return <p className="error">{error}</p>;
-  if (enrolledCourses.length === 0) return <p>You haven't enrolled in any courses yet.</p>;
+  if (needsLogin) {
+    return (
+      <StatusMessage
+        icon="lock"
+        title="Please log in"
+        message="You need to be logged in to see your enrolled courses."
+        actionTo="/login"
+        actionLabel="Go to Login"
+      />
+    );
+  }
+
+  if (error) {
+    return (
+      <StatusMessage
+        icon="error"
+        title="Couldn't load your courses"
+        message={error}
+      />
+    );
+  }
+
+  if (enrolledCourses.length === 0) {
+    return (
+      <StatusMessage
+        icon="info"
+        title="No courses yet"
+        message="You haven't enrolled in any courses yet. Browse our catalog to get started!"
+        actionTo="/courses"
+        actionLabel="Browse Courses"
+      />
+    );
+  }
 
   return (
     <div className="container">

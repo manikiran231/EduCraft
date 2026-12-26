@@ -1,8 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
-import linkedin from "../../assets/Linkedin.png";
-import insta from "../../assets/Insta.png";
 
 function Footer() {
   return (
@@ -31,7 +29,7 @@ function Footer() {
         <div className="footer-column">
           <h3>Learning</h3>
           <ul>
-            <li><Link to="/about">Progress Tracking</Link></li>
+            <li><Link to="/profile">Progress Tracking</Link></li>
             <li><Link to="/courses">Live Classes</Link></li>
             <li><Link to="/courses">Science Experiments</Link></li>
             <li><Link to="/courses">Mathematics</Link></li>
@@ -47,7 +45,7 @@ function Footer() {
         </div>
     </div>
       <div className="footer-bottom">
-        <p>&copy; 2024 EduCraft @ <a href="https://www.linkedin.com/in/tamminaina-manikiran-85b03726a/" style={{color:"yellow"}}>Manikiran</a>. All Rights Reserved.</p>
+        <p>&copy; 2024 EduCraft @ <a href="https://www.linkedin.com/in/tamminaina-manikiran-85b03726a/" className="footer-signature">Manikiran</a>. All Rights Reserved.</p>
       </div>
     </footer>
   );

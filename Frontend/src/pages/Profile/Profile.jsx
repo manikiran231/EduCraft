@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import ProfileLoading from "./ProfileLoading";
+import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import {
   PieChart,
   Pie,
@@ -31,6 +32,7 @@ const Profile = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [needsLogin, setNeedsLogin] = useState(false);
   const [showCharts, setShowCharts] = useState(true); // State to toggle charts visibility
 
   useEffect(() => {
@@ -38,7 +40,7 @@ const Profile = () => {
       const token = getToken();
 
       if (!token) {
-        setError("No token found. Please login again.");
+        setNeedsLogin(true);
         setLoading(false);
         return;
       }
@@ -102,7 +104,30 @@ const Profile = () => {
   };
 
   if (loading) return <ProfileLoading />;
-  if (error) return <div className="error">{error}</div>;
+
+  if (needsLogin) {
+    return (
+      <StatusMessage
+        icon="lock"
+        title="Please log in"
+        message="You need to be logged in to view your dashboard."
+        actionTo="/login"
+        actionLabel="Go to Login"
+      />
+    );
+  }
+
+  if (error) {
+    return (
+      <StatusMessage
+        icon="error"
+        title="Something went wrong"
+        message={error}
+        actionTo="/login"
+        actionLabel="Go to Login"
+      />
+    );
+  }
 
   // Prepare chart data
   const pieData = user.progressDetails.map((item) => ({

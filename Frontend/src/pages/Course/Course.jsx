@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import SimpleVideoPlayer from '../../components/SimpleVideoPlayer/SimpleVideoPlayer';
 import CourseLoader from './CourseLoader';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { getToken } from '../../utils/authStorage';
 import './Course.css';
@@ -148,7 +148,6 @@ const Course = () => {
 
   return (
     <div className="course-page">
-      <ToastContainer />
       <div className="course-header">
         <div className="course-details">
           <h1>{course.course_title}</h1>

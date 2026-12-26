@@ -1,0 +1,52 @@
+.status-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(60vh - var(--navbar-height));
+  padding: var(--space-xl) var(--space-md);
+}
+
+.status-message-card {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.status-message-icon {
+  display: inline-block;
+  font-size: 40px;
+  margin-bottom: var(--space-sm);
+}
+
+.status-message-card h2 {
+  font-size: 22px;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm);
+}
+
+.status-message-card p {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 var(--space-lg);
+}
+
+.status-message-action {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.status-message-action:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}

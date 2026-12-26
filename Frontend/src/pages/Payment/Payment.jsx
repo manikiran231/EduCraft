@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { getToken } from '../../utils/authStorage';
+import StatusMessage from '../../components/StatusMessage/StatusMessage';
 import './Payment.css';
 
 const Payment = () => {
@@ -138,12 +139,19 @@ const handleSubmit = async (e) => {
   }
 
   if (!course) {
-    return <p>Course not found.</p>;
+    return (
+      <StatusMessage
+        icon="error"
+        title="Course not found"
+        message="We couldn't find the course you're trying to check out."
+        actionTo="/courses"
+        actionLabel="Browse Courses"
+      />
+    );
   }
 
   return (
   <div className="payment-page">
-    <ToastContainer position="top-right" autoClose={3000} />
     <h2>Checkout - {course.course_title}</h2>
 
     <div className="payment-summary" aria-label="Course summary">

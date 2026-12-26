@@ -10,7 +10,7 @@
 .leaderboard-title {
   text-align: center;
   font-size: 36px;
-  color: #4A90E2;
+  color: var(--color-primary);
   margin-bottom: 30px;
 }
 
@@ -27,7 +27,7 @@
 }
 
 .leaderboard-table th {
-  background-color: #4A90E2;
+  background-color: var(--color-primary);
   color: white;
 }
 
@@ -41,7 +41,7 @@
 
 .leaderboard-table td:first-child {
   font-weight: bold;
-  color: #FFD700;
+  color: var(--color-cta);
 }
 
 .leaderboard-container .error {

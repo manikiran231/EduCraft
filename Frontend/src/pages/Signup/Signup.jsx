@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import axios from 'axios';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import "./signup.css";
@@ -57,7 +57,6 @@ const Signup = () => {
   const passwordStrength = getPasswordStrength(password);
 
   return (
-    <>
       <div className="signup-container">
         <form className="signup-form" onSubmit={handleSubmit}>
           <h2>Create Account</h2>
@@ -126,9 +125,6 @@ const Signup = () => {
           </div>
         </form>
       </div>
-
-      <ToastContainer />
-    </>
   );
 };
 
