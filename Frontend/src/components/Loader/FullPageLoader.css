@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #4A90E2;
+  background-color: var(--color-primary);
   color: white;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-align: center;
@@ -14,7 +14,7 @@
   width: 60px;
   height: 60px;
   border: 6px solid rgba(255, 255, 255, 0.2);
-  border-top: 6px solid #FFD700;
+  border-top: 6px solid var(--color-cta);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 20px;

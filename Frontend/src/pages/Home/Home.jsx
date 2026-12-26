@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
 import workout from "../../assets/workout.png";
 import recipes from "../../assets/recipes.png";  
 import mental from "../../assets/mental.png";
@@ -58,8 +58,8 @@ function Home() {
                 </div>
                 <div className="sercvice-card">
                     <img src={liveClasses} alt="Live Classes" width="250px" />
-                    <h3>User Specification</h3>
-                    <p>Offer courses and activities based on user specification such as music.</p>
+                    <h3>Live Classes</h3>
+                    <p>Join real-time sessions with instructors for guided, interactive learning.</p>
                 </div>
                 <div className="sercvice-card">
                     <img src={recipes} alt="Educational Games" width="250px" />

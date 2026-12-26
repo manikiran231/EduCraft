@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import ProfileLoading from "./ProfileLoading";
+import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import {
   PieChart,
   Pie,
@@ -15,6 +16,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
+import { getToken } from "../../utils/authStorage";
 import "./Profile.css";
 
 const API_BASE_URL = "https://educraft-backend-ax1v.onrender.com/api/auth";
@@ -30,14 +32,15 @@ const Profile = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [needsLogin, setNeedsLogin] = useState(false);
   const [showCharts, setShowCharts] = useState(true); // State to toggle charts visibility
 
   useEffect(() => {
     const fetchProfile = async () => {
-      const token = localStorage.getItem("token");
+      const token = getToken();
 
       if (!token) {
-        setError("No token found. Please login again.");
+        setNeedsLogin(true);
         setLoading(false);
         return;
       }
@@ -51,6 +54,9 @@ const Profile = () => {
 
         const data = response.data;
 
+        const progressEntries = data.progress || [];
+        const coursesCompleted = progressEntries.filter((p) => p.percentage >= 100).length;
+
         setUser({
           name: data.name,
           email: data.email,
@@ -61,12 +67,12 @@ const Profile = () => {
           }),
           bio: "Aspiring Full Stack Developer | React • MongoDB • NodeJS",
           progress: {
-            coursesCompleted: data.enrolledCourses?.length || 0,
-            challengesSolved:0,
-            projectsBuilt: 0,
+            coursesEnrolled: data.enrolledCourses?.length || 0,
+            coursesCompleted,
+            coursesInProgress: Math.max(progressEntries.length - coursesCompleted, 0),
           },
-          journeyProgress: averageProgress(data.progress),
-          progressDetails: data.progress || [],
+          journeyProgress: averageProgress(progressEntries),
+          progressDetails: progressEntries,
         });
 
         setLoading(false);
@@ -98,7 +104,30 @@ const Profile = () => {
   };
 
   if (loading) return <ProfileLoading />;
-  if (error) return <div className="error">{error}</div>;
+
+  if (needsLogin) {
+    return (
+      <StatusMessage
+        icon="lock"
+        title="Please log in"
+        message="You need to be logged in to view your dashboard."
+        actionTo="/login"
+        actionLabel="Go to Login"
+      />
+    );
+  }
+
+  if (error) {
+    return (
+      <StatusMessage
+        icon="error"
+        title="Something went wrong"
+        message={error}
+        actionTo="/login"
+        actionLabel="Go to Login"
+      />
+    );
+  }
 
   // Prepare chart data
   const pieData = user.progressDetails.map((item) => ({
@@ -133,18 +162,18 @@ const Profile = () => {
 
       <div className="stats">
         <div className="stat-card blue">
-          <h3>Courses</h3>
+          <h3>Enrolled</h3>
           <p>
-            <Link to="/my-courses">{user.progress.coursesCompleted}</Link>
+            <Link to="/my-courses">{user.progress.coursesEnrolled}</Link>
           </p>
         </div>
         <div className="stat-card green">
-          <h3>Challenges</h3>
-          <p>{user.progress.challengesSolved}</p>
+          <h3>Completed</h3>
+          <p>{user.progress.coursesCompleted}</p>
         </div>
         <div className="stat-card purple">
-          <h3>Projects</h3>
-          <p>{user.progress.projectsBuilt}</p>
+          <h3>In Progress</h3>
+          <p>{user.progress.coursesInProgress}</p>
         </div>
       </div>
 

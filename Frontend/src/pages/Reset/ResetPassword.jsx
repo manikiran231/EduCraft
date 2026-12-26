@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./ResetPassword.css";
 
@@ -80,7 +80,7 @@ function ResetPassword() {
             toast.success(res.data.message || "Password reset successful!");
             setTimeout(() => navigate("/login"), 2000);
         } catch (err) {
-            toast.error(err.response?.data?.error || "Error resetting password");
+            toast.error(err.response?.data?.message || "Error resetting password");
         }
     };
 
@@ -137,8 +137,6 @@ function ResetPassword() {
                     Reset Password
                 </button>
             </form>
-
-            <ToastContainer position="top-right" autoClose={3000} />
         </div>
     );
 }

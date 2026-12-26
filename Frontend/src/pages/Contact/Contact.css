@@ -16,7 +16,7 @@ body {
 
 .contact h2 {
     font-size: 36px;
-    color: #1b9bbb;
+    color: var(--color-accent);
     margin-bottom: 10px;
 }
 
@@ -56,13 +56,13 @@ body {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    border-color: #1b9bbb;
+    border-color: var(--color-accent);
     outline: none;
 }
 
 /* Submit Button */
 .contact-form button {
-    background-color: #4A90E2;
+    background-color: var(--color-primary);
     color: white;
     padding: 14px 28px;
     border: none;
@@ -84,7 +84,7 @@ body {
 
 .social-media h3 {
     margin-bottom: 15px;
-    color: #1b9bbb;
+    color: var(--color-accent);
 }
 
 .social-media a {

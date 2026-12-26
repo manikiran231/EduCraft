@@ -7,7 +7,7 @@
 
 /* heroo Section */
 .heroo {
-    background-color: #4A90E2;
+    background-color: var(--color-primary);
     color: white;
     text-align: center;
     padding: 80px 20px;
@@ -27,8 +27,8 @@
 }
 
 .cta-button {
-    background-color: #FFD700;
-    color: #4A90E2;
+    background-color: var(--color-cta);
+    color: var(--color-primary);
     padding: 12px 24px;
     font-size: 18px;
     border: none;
@@ -38,7 +38,7 @@
 }
 
 .cta-button:hover {
-    background-color: #f6c500;
+    background-color: var(--color-cta-dark);
 }
 
 /* Core Services Section */
@@ -83,7 +83,7 @@
 
 .sercvice-card h3 {
     font-size: 22px;
-    color: #1b9bbb;
+    color: var(--color-accent);
     margin-bottom: 10px;
 }
 

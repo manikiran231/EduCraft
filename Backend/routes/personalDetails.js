@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const PersonalDetails = require('../models/PersonalDetails');
+const authenticateToken = require('../middlewares/auth');
 
 // Multer setup for resume upload
 const storage = multer.diskStorage({
@@ -10,10 +11,22 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-router.post('/update', upload.single('resume'), async (req, res) => {
+// Get the logged-in user's own personal details
+router.get('/me', authenticateToken, async (req, res) => {
+  try {
+    const details = await PersonalDetails.findOne({ userId: req.user.id });
+    if (!details) return res.status(404).json({ message: 'Profile not found' });
+    res.json(details);
+  } catch (err) {
+    res.status(500).json({ message: 'Error fetching profile' });
+  }
+});
+
+// Create or update the logged-in user's own personal details
+router.post('/me', authenticateToken, upload.single('resume'), async (req, res) => {
   try {
     const {
-      userId, age, collegeOrSchool, passingYear,
+      age, collegeOrSchool, passingYear,
       interestedAreas, about, dob, role, github, linkedin, phone
     } = req.body;
 
@@ -21,7 +34,7 @@ router.post('/update', upload.single('resume'), async (req, res) => {
       age,
       collegeOrSchool,
       passingYear,
-      interestedAreas: JSON.parse(interestedAreas),
+      interestedAreas: interestedAreas ? JSON.parse(interestedAreas) : [],
       about,
       dob,
       role,
@@ -35,26 +48,15 @@ router.post('/update', upload.single('resume'), async (req, res) => {
     }
 
     const existing = await PersonalDetails.findOneAndUpdate(
-      { userId },
+      { userId: req.user.id },
       updateData,
       { upsert: true, new: true }
     );
 
-    res.status(200).json({ msg: 'Profile updated', data: existing });
+    res.status(200).json({ message: 'Profile updated', data: existing });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ msg: 'Server error while updating profile' });
-  }
-});
-
-// GET route to fetch details for profile
-router.get('/:userId', async (req, res) => {
-  try {
-    const details = await PersonalDetails.findOne({ userId: req.params.userId });
-    if (!details) return res.status(404).json({ msg: 'Profile not found' });
-    res.json(details);
-  } catch (err) {
-    res.status(500).json({ msg: 'Error fetching profile' });
+    res.status(500).json({ message: 'Server error while updating profile' });
   }
 });
 

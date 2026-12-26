@@ -6,7 +6,7 @@
 }
 
 .my-courses h2 {
-  color: #4A90E2;
+  color: var(--color-primary);
   margin-bottom: 1rem;
 }
 
@@ -25,7 +25,7 @@
 
 .my-courses a {
   text-decoration: none;
-  color: #1b9bbb;
+  color: var(--color-accent);
 }
 
 .my-courses a:hover {

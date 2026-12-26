@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'react-toastify'; // 👈 Import toast
+import { getToken } from '../../../utils/authStorage';
 import './Course.css';
 
 const isYouTubeUrl = (url) =>
@@ -28,7 +29,7 @@ const RegCourse = () => {
   useEffect(() => {
     const fetchCourseAndProgress = async () => {
       try {
-        const token = localStorage.getItem('token');
+        const token = getToken();
 
         const courseRes = await fetch(`https://educraft-backend-ax1v.onrender.com/api/courses/${courseId}`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -68,7 +69,7 @@ const RegCourse = () => {
     localStorage.setItem(`progress-${courseId}`, value.toString());
 
     try {
-      const token = localStorage.getItem('token');
+      const token = getToken();
       const res = await fetch(`https://educraft-backend-ax1v.onrender.com/api/auth/progress/update`, {
         method: 'POST',
         headers: {

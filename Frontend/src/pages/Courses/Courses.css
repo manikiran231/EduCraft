@@ -9,7 +9,7 @@
 
 h2 {
     font-size: 36px;
-    color: #1b9bbb;
+    color: var(--color-accent);
     margin-bottom: 10px;
     text-align: center;
     margin-top: 20px;

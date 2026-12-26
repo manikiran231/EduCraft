@@ -1,12 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getToken } from '../../../utils/authStorage';
 import './CourseCard.css';
 
 const CourseCard = ({ course }) => {
   const navigate = useNavigate();
 
   const handleMoreDetails = () => {
-    const token = localStorage.getItem("token");
+    const token = getToken();
 
     if (token) {
       navigate(`/my-courses/course/${course._id}`);

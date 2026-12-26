@@ -1,7 +1,7 @@
 /* Container for the entire navbar */
 .navbar-container {
     width: 100%;
-    background-color: #4A90E2;
+    background-color: var(--color-primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -12,6 +12,7 @@
     z-index: 1000;
     padding-left: 50px;
     padding-right: 50px;
+    box-shadow: var(--shadow-sm);
 }
 
 /* Hamburger menu */
@@ -71,8 +72,7 @@
 }
 
 .navbar a:hover {
-    color: #FFD700;
-    text-decoration: wavy;
+    color: var(--color-cta);
 }
 
 /* Profile icon */
@@ -93,27 +93,28 @@
     position: absolute;
     top: 60px;
     right: 20px;
-    background: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-md);
     z-index: 999;
     min-width: 220px;
     display: flex;
     flex-direction: column;
     text-align: center;
+    overflow: hidden;
 }
 
 .dropdown-menu a {
     padding: 12px 20px;
     text-decoration: none;
-    color: #333;
+    color: var(--color-text);
     font-size: 16px;
     transition: background 0.3s;
 }
 
 .dropdown-menu a:hover {
-    background: #f0f0f0;
-    color: #4A90E2;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
 }
 
 /* ======================== Responsive ======================== */
@@ -138,7 +139,7 @@
     .navbar {
         display: none;
         flex-direction: column;
-        background-color: #4A90E2;
+        background-color: var(--color-primary);
         width: 100%;
         padding: 10px 0;
         align-items: center;
@@ -161,13 +162,13 @@
     }
 
     .dropdown-menu a {
-        color: #4A90E2;
+        color: var(--color-primary);
     }
 }
 
 /* Logout Button */
 .logout-button {
-    background: red;
+    background: var(--color-danger);
     border: none;
     color: #ffffff;
     padding: 8px 16px;
@@ -175,27 +176,29 @@
     text-align: center;
     width: 100%;
     font: inherit;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    transition: background-color 0.2s ease;
 }
 
 .logout-button:hover {
-    background-color: #ff0000c7;
+    background-color: #b83333;
 }
 
 /* Login Button */
 .login-button {
     padding: 8px 16px;
-    background-color: #FFD700;
-    color: #4A90E2;
-    border-radius: 10px;
-    font-weight: 400;
+    background-color: var(--color-cta);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .login-button:hover {
-    background-color: #f6c500;
+    background-color: var(--color-cta-dark);
+    transform: translateY(-1px);
 }
 
 /* Profile or Login Button */

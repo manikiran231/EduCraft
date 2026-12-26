@@ -1,8 +1,10 @@
 // routes/courses.js
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcryptjs');
 const Course = require('../models/Course');
+const Review = require('../models/Review');
+const User = require('../models/User');
+const Enrollment = require('../models/Enrollment');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
@@ -23,25 +25,22 @@ function authenticateToken(req, res, next) {
   }
 }
 
+// Resolve a course by MongoDB ObjectId or by numeric custom 'id' field
+async function resolveCourse(id) {
+  let course = null;
+  if (mongoose.Types.ObjectId.isValid(id)) {
+    course = await Course.findById(id);
+  }
+  if (!course && !isNaN(id)) {
+    course = await Course.findOne({ id: parseInt(id, 10) });
+  }
+  return course;
+}
+
 // Get course by ID
-
-
 router.get('/:id', async (req, res) => {
   try {
-    const { id } = req.params;
-    let course = null;
-
-    // Try to find by MongoDB ObjectId
-    if (mongoose.Types.ObjectId.isValid(id)) {
-      course = await Course.findById(id);
-    }
-
-    // If not found and ID is numeric, try finding by numeric custom 'id' field
-    if (!course && !isNaN(id)) {
-      course = await Course.findOne({ id: parseInt(id, 10) });
-    }
-
-    // If still not found, return 404
+    const course = await resolveCourse(req.params.id);
     if (!course) {
       return res.status(404).json({ message: 'Course not found' });
     }
@@ -50,6 +49,60 @@ router.get('/:id', async (req, res) => {
   } catch (err) {
     console.error('Server error:', err);
     res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// Get reviews for a course
+router.get('/:id/reviews', async (req, res) => {
+  try {
+    const course = await resolveCourse(req.params.id);
+    if (!course) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+
+    const reviews = await Review.find({ courseId: course._id }).sort({ createdAt: -1 });
+    res.json(reviews);
+  } catch (err) {
+    console.error('Error fetching reviews:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Submit a review (one per user per course; must be enrolled)
+router.post('/:id/reviews', authenticateToken, async (req, res) => {
+  try {
+    const { rating, comment } = req.body;
+    const ratingNum = Number(rating);
+
+    if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+      return res.status(400).json({ message: 'Rating must be an integer between 1 and 5' });
+    }
+    if (!comment || !comment.trim()) {
+      return res.status(400).json({ message: 'Review text is required' });
+    }
+
+    const course = await resolveCourse(req.params.id);
+    if (!course) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+
+    const enrolled = await Enrollment.findOne({ userId: req.user.id, courseId: course._id });
+    if (!enrolled) {
+      return res.status(403).json({ message: 'Enroll in this course before leaving a review' });
+    }
+
+    const user = await User.findById(req.user.id);
+
+    const review = await Review.findOneAndUpdate(
+      { courseId: course._id, userId: req.user.id },
+      { rating: ratingNum, comment: comment.trim(), userName: user?.name || 'Student' },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+
+    res.status(201).json({ message: 'Review submitted', review });
+  } catch (err) {
+    console.error('Error submitting review:', err);
+    res.status(500).json({ message: 'Server error' });
   }
 });
 

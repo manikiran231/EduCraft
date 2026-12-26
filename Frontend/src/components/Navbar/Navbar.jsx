@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/Logo.png";
 import profileIcon from "../../assets/profile.png";
+import { getUser, clearSession } from "../../utils/authStorage";
 import "./Navbar.css";
 
 function Navbar() {
@@ -11,22 +12,19 @@ function Navbar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
+    setUser(getUser());
   }, []);
 
   const toggleDropdown = () => setDropdownVisible(!dropdownVisible);
   const closeDropdown = () => setDropdownVisible(false);
   const toggleNavbar = () => setNavbarVisible(!navbarVisible);
+  const closeNavbar = () => setNavbarVisible(false);
 
   const handleLogout = () => {
-  localStorage.removeItem("token"); // ✅ match the login key
-  localStorage.removeItem("user");
-  setUser(null);
-  navigate("/login");
-};
+    clearSession();
+    setUser(null);
+    navigate("/login");
+  };
 
 
   return (
@@ -43,10 +41,10 @@ function Navbar() {
         <li className="logo" id="logo">
           <img src={logo} width="60px" height="35px" alt="Logo" />
         </li>
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/courses">Courses</Link></li>
-        <li><Link to="/about">About</Link></li>
-        <li><Link to="/contact">Contact</Link></li>
+        <li><Link to="/" onClick={closeNavbar}>Home</Link></li>
+        <li><Link to="/courses" onClick={closeNavbar}>Courses</Link></li>
+        <li><Link to="/about" onClick={closeNavbar}>About</Link></li>
+        <li><Link to="/contact" onClick={closeNavbar}>Contact</Link></li>
       </ul>
 
       {/* Right side: login or profile */}

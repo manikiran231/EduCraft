@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import axios from 'axios';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import "./signup.css";
@@ -46,10 +46,10 @@ const Signup = () => {
 
     try {
       const res = await axios.post('https://educraft-backend-ax1v.onrender.com/api/auth/register', formData);
-      toast.success(res.data.msg);
+      toast.success(res.data.message || "Account created successfully");
       navigate("/login");
     } catch (err) {
-      toast.error(err.response?.data?.msg || "Signup failed");
+      toast.error(err.response?.data?.message || "Signup failed");
     }
   };
 
@@ -57,7 +57,6 @@ const Signup = () => {
   const passwordStrength = getPasswordStrength(password);
 
   return (
-    <>
       <div className="signup-container">
         <form className="signup-form" onSubmit={handleSubmit}>
           <h2>Create Account</h2>
@@ -126,9 +125,6 @@ const Signup = () => {
           </div>
         </form>
       </div>
-
-      <ToastContainer />
-    </>
   );
 };
 

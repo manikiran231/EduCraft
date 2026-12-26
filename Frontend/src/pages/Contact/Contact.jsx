@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import emailjs from "emailjs-com";
-import { toast, ToastContainer } from "react-toastify";  // Import ToastContainer
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";          // Import styles
 import LinkedIn from "../../assets/Linkedin.png";
 import Instagram from "../../assets/Insta.png";
@@ -80,19 +80,6 @@ function Contact() {
           </a>
         </div>
       </section>
-
-      {/* Add ToastContainer to render toasts */}
-      <ToastContainer 
-        position="top-right" 
-        autoClose={3000} 
-        hideProgressBar={false} 
-        newestOnTop={false} 
-        closeOnClick 
-        rtl={false} 
-        pauseOnFocusLoss 
-        draggable 
-        pauseOnHover 
-      />
     </>
   );
 }

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from "react-router-dom"; // 👈 import Link
 import './Forgot.css';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 function Forgot() {
@@ -26,7 +26,7 @@ function Forgot() {
     } catch (err) {
       console.error('Forgot password error:', err);
       setMessage('');
-      setError(err.response?.data?.error || 'Please Check your email or try again later.');
+      setError(err.response?.data?.message || 'Please Check your email or try again later.');
       toast.error("Invalid email, please try again.");
     } finally {
       setLoading(false);
@@ -64,8 +64,6 @@ function Forgot() {
           <Link to="/login" style={{ color: "#1e90ff", fontWeight: "normal",paddingLeft:"2px"}}>Back to Login</Link>
         </p>
       </div>
-
-      <ToastContainer />
     </div>
   );
 }

@@ -9,7 +9,7 @@ body {
 .about, .ourgoals, .ourvalues, .join {
     padding: 40px 20px;
     text-align: center;
-    color: #1b9bbb;
+    color: var(--color-accent);
 }
 
 .about h2, .ourgoals h2, .ourvalues h2, .join h2 {
@@ -40,7 +40,7 @@ body {
 .ourgoals .card h3 {
     font-size: 22px;
     margin-bottom: 10px;
-    color: #1b9bbb;
+    color: var(--color-accent);
 }
 
 .ourgoals .card p {
