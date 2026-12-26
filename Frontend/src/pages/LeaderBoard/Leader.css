@@ -43,3 +43,8 @@
   font-weight: bold;
   color: #FFD700;
 }
+
+.leaderboard-container .error {
+  text-align: center;
+  color: #d32f2f;
+}

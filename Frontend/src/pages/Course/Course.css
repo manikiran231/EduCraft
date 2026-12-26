@@ -268,6 +268,39 @@
     background-color: #357ABD;
 }
 
+.review-section button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.existing-reviews {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.no-reviews {
+    color: #777;
+    font-style: italic;
+}
+
+.review-item {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+}
+
+.review-meta {
+    color: #333;
+    margin-bottom: 0.3rem;
+}
+
+.review-comment {
+    color: #555;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .service-card {

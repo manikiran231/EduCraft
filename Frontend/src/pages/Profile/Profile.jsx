@@ -51,6 +51,9 @@ const Profile = () => {
 
         const data = response.data;
 
+        const progressEntries = data.progress || [];
+        const coursesCompleted = progressEntries.filter((p) => p.percentage >= 100).length;
+
         setUser({
           name: data.name,
           email: data.email,
@@ -61,12 +64,12 @@ const Profile = () => {
           }),
           bio: "Aspiring Full Stack Developer | React • MongoDB • NodeJS",
           progress: {
-            coursesCompleted: data.enrolledCourses?.length || 0,
-            challengesSolved:0,
-            projectsBuilt: 0,
+            coursesEnrolled: data.enrolledCourses?.length || 0,
+            coursesCompleted,
+            coursesInProgress: Math.max(progressEntries.length - coursesCompleted, 0),
           },
-          journeyProgress: averageProgress(data.progress),
-          progressDetails: data.progress || [],
+          journeyProgress: averageProgress(progressEntries),
+          progressDetails: progressEntries,
         });
 
         setLoading(false);
@@ -133,18 +136,18 @@ const Profile = () => {
 
       <div className="stats">
         <div className="stat-card blue">
-          <h3>Courses</h3>
+          <h3>Enrolled</h3>
           <p>
-            <Link to="/my-courses">{user.progress.coursesCompleted}</Link>
+            <Link to="/my-courses">{user.progress.coursesEnrolled}</Link>
           </p>
         </div>
         <div className="stat-card green">
-          <h3>Challenges</h3>
-          <p>{user.progress.challengesSolved}</p>
+          <h3>Completed</h3>
+          <p>{user.progress.coursesCompleted}</p>
         </div>
         <div className="stat-card purple">
-          <h3>Projects</h3>
-          <p>{user.progress.projectsBuilt}</p>
+          <h3>In Progress</h3>
+          <p>{user.progress.coursesInProgress}</p>
         </div>
       </div>
 

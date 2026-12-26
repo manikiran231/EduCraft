@@ -30,6 +30,8 @@ const Course = () => {
   const [rating, setRating] = useState('');
   const [review, setReview] = useState('');
   const [enrolled, setEnrolled] = useState(false);
+  const [reviews, setReviews] = useState([]);
+  const [submittingReview, setSubmittingReview] = useState(false);
 
   useEffect(() => {
     const fetchCourse = async () => {
@@ -74,6 +76,21 @@ const Course = () => {
     checkEnrollment();
   }, [id]);
 
+  useEffect(() => {
+    const fetchReviews = async () => {
+      try {
+        const res = await fetch(`https://educraft-backend-ax1v.onrender.com/api/courses/${id}/reviews`);
+        if (!res.ok) return;
+        const data = await res.json();
+        setReviews(data);
+      } catch (err) {
+        console.error('Failed to load reviews', err);
+      }
+    };
+
+    fetchReviews();
+  }, [id]);
+
   const handleEnroll = () => {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -85,17 +102,41 @@ const Course = () => {
   };
 
 
-  const handleReviewSubmit = (e) => {
+  const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!enrolled) {
       toast.warning('Please enroll in the course before submitting a review.');
       return;
     }
 
-    console.log('Review Submitted:', { rating, review });
-    toast.info('Thanks for your feedback!');
-    setRating('');
-    setReview('');
+    const token = localStorage.getItem('token');
+    if (!token) {
+      toast.error('Please log in to leave a review.');
+      return;
+    }
+
+    setSubmittingReview(true);
+    try {
+      const res = await fetch(`https://educraft-backend-ax1v.onrender.com/api/courses/${id}/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ rating: Number(rating), comment: review }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to submit review');
+
+      toast.success('Thanks for your feedback!');
+      setReviews((prev) => [data.review, ...prev.filter((r) => r.userId !== data.review.userId)]);
+      setRating('');
+      setReview('');
+    } catch (err) {
+      toast.error(err.message || 'Failed to submit review');
+    } finally {
+      setSubmittingReview(false);
+    }
   };
 
   if (!course) return <CourseLoader />;
@@ -206,8 +247,25 @@ const Course = () => {
               required
             />
           </label>
-          <button type="submit">Submit Review</button>
+          <button type="submit" disabled={submittingReview}>
+            {submittingReview ? 'Submitting...' : 'Submit Review'}
+          </button>
         </form>
+
+        <div className="existing-reviews">
+          {reviews.length === 0 ? (
+            <p className="no-reviews">No reviews yet. Be the first to review this course!</p>
+          ) : (
+            reviews.map((r) => (
+              <div className="review-item" key={r._id}>
+                <p className="review-meta">
+                  <strong>{r.userName || 'Student'}</strong> — {'⭐'.repeat(r.rating)}
+                </p>
+                <p className="review-comment">{r.comment}</p>
+              </div>
+            ))
+          )}
+        </div>
       </div>
     </div>
   );
